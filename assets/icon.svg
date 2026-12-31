@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- 日迹 Daymark 图标：暖纸底 + 黄色太阳（今天）+ 墨色记录线（日迹） -->
+  <rect width="512" height="512" rx="112" fill="#f3f2ec"/>
+  <circle cx="256" cy="196" r="104" fill="#f8e27a"/>
+  <circle cx="256" cy="196" r="104" fill="none" stroke="#e8a33d" stroke-width="10"/>
+  <g stroke="#1d211a" stroke-width="26" stroke-linecap="round">
+    <line x1="140" y1="368" x2="372" y2="368"/>
+    <line x1="140" y1="424" x2="300" y2="424"/>
+  </g>
+  <circle cx="372" cy="424" r="17" fill="#4b6827"/>
+</svg>
