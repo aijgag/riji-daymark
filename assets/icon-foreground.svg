@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- adaptive icon 前景（透明底，内容收在安全区内） -->
+  <circle cx="256" cy="208" r="88" fill="#f8e27a"/>
+  <circle cx="256" cy="208" r="88" fill="none" stroke="#e8a33d" stroke-width="9"/>
+  <g stroke="#1d211a" stroke-width="23" stroke-linecap="round">
+    <line x1="158" y1="356" x2="354" y2="356"/>
+    <line x1="158" y1="404" x2="294" y2="404"/>
+  </g>
+  <circle cx="354" cy="404" r="15" fill="#4b6827"/>
+</svg>
