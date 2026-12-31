@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+      - name: Generate icon/splash PNGs from SVG (binaries not in repo snapshot)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
+          for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            n=${d%%:*}; px=${d##*:}
+            mkdir -p android/app/src/main/res/mipmap-$n
+            rsvg-convert -w $px -h $px assets/icon.svg -o android/app/src/main/res/mipmap-$n/ic_launcher.png
+            cp android/app/src/main/res/mipmap-$n/ic_launcher.png android/app/src/main/res/mipmap-$n/ic_launcher_round.png
+            fg=$((px*9/4))
+            rsvg-convert -w $fg -h $fg assets/icon-foreground.svg -o android/app/src/main/res/mipmap-$n/ic_launcher_foreground.png
+          done
+          for d in drawable drawable-land-mdpi drawable-land-hdpi drawable-land-xhdpi drawable-land-xxhdpi drawable-land-xxxhdpi drawable-port-mdpi drawable-port-hdpi drawable-port-xhdpi drawable-port-xxhdpi drawable-port-xxxhdpi; do
+            mkdir -p android/app/src/main/res/$d
+            rsvg-convert -w 512 -h 512 assets/icon.svg -o android/app/src/main/res/$d/splash.png
+          done
+          rsvg-convert -w 512 -h 512 assets/icon.svg -o assets/icon-512.png
+          rsvg-convert -w 432 -h 432 assets/icon-foreground.svg -o assets/icon-foreground-432.png
+      - name: Install Android SDK components
+        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.1" "build-tools;34.0.0"
+      - name: Install dependencies
+        run: npm ci
+      - name: Generate sample data (not in repo snapshot)
+        run: node scripts/gen-sample-2026.mjs
+      - name: Unit tests
+        run: npm test
+      - name: Build web + sync Capacitor
+        run: npm run cap:sync
+      - name: Build debug APK
+        working-directory: android
+        run: gradle assembleDebug
+      - name: Android lint
+        working-directory: android
+        run: gradle lintDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: riji-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
