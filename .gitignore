@@ -1,0 +1,36 @@
+# 依赖与构建产物
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Android 构建产物与本机配置
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/capacitor-cordova-android-plugins/build/
+*.apk
+*.aab
+
+# 本地数据与备份（个人数据永不入库）
+*.db
+*.sqlite
+*.sqlite3
+backups/
+exports/
+
+# 系统与编辑器
+.DS_Store
+.idea/
+.vscode/
+
+# 真机测试私人数据（不入库）
+REAL-DEVICE-TEST-*.md
+test-artifacts/real-*/
+
+# 签名密钥与环境变量（永不入库）
+*.keystore
+*.jks
+.env
+.env.*
+!.env.example
