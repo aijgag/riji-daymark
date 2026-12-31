@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">日迹</string>
+    <string name="title_activity_main">日迹</string>
+    <string name="package_name">com.smith.riji</string>
+    <string name="custom_url_scheme">com.smith.riji</string>
+    <string name="shortcut_meal_short">记一餐</string>
+    <string name="shortcut_meal_long">记一餐</string>
+    <string name="shortcut_weight_short">记体重</string>
+    <string name="shortcut_weight_long">记体重</string>
+</resources>
