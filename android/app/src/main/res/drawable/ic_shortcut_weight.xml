@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 记体重：暖纸黄圆底 + 深棕线条体重秤 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#F5D67B"
+        android:pathData="M54,6a48,48 0,1 1,0 96a48,48 0,1 1,0 -96" />
+    <!-- 秤身 -->
+    <path
+        android:strokeColor="#5B4A2F"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M32,26h48a8,8 0,0 1,8 8v40a8,8 0,0 1,-8 8h-48a8,8 0,0 1,-8 -8v-40a8,8 0,0 1,8 -8z" />
+    <!-- 表盘 -->
+    <path
+        android:strokeColor="#5B4A2F"
+        android:strokeWidth="4"
+        android:fillColor="#00000000"
+        android:pathData="M56,34a11,11 0,1 1,0 22a11,11 0,1 1,0 -22" />
+    <!-- 指针 -->
+    <path
+        android:strokeColor="#5B4A2F"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M56,45l6,-6" />
+    <!-- 脚垫 -->
+    <path
+        android:strokeColor="#5B4A2F"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M38,68h10M64,68h10" />
+</vector>
