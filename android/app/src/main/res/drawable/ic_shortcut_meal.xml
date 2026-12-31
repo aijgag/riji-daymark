@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 记一餐：暖纸黄圆底 + 深棕线条碗与热气 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#F5D67B"
+        android:pathData="M54,6a48,48 0,1 1,0 96a48,48 0,1 1,0 -96" />
+    <!-- 热气 -->
+    <path
+        android:strokeColor="#5B4A2F"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M42,26c-3,5 3,7 0,12" />
+    <path
+        android:strokeColor="#5B4A2F"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M56,24c-3,5 3,7 0,12" />
+    <path
+        android:strokeColor="#5B4A2F"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M70,26c-3,5 3,7 0,12" />
+    <!-- 碗 -->
+    <path
+        android:strokeColor="#5B4A2F"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M26,50h60c0,16 -12,28 -30,28c-18,0 -30,-12 -30,-28z" />
+    <!-- 碗底座 -->
+    <path
+        android:strokeColor="#5B4A2F"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M42,86h28" />
+</vector>
